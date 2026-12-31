@@ -1,720 +1,184 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>zamm.my.id - Nizam Web Developer Portfolio</title>
-  <meta name="description" content="Portfolio resmi Nizam (zamm.my.id) : Web Developer yang fokus membangun website modern, fungsional, dan animasi 3D interaktif.">
-  
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Cpath d='M8 9h16l-14 14h14' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
-  
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nizam — Web Developer · zamm.my.id</title>
+<meta name="description" content="Portofolio Nizam (zamm.my.id) — Web Developer dari Indonesia. Bikin web yang live beneran: router AI, situs baca komik, sampai aktivasi premium. Ngoding dari HP, jalan 24/7 di server.">
+<meta property="og:title" content="Halo, aku Nizam. — Web Developer">
+<meta property="og:description" content="Bikin web yang live beneran — router AI, situs baca komik, sampai aktivasi premium. Ngoding dari HP, jalan 24/7 di server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zamm.my.id/">
+<meta name="theme-color" content="#f6efe3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231a1512'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23f6efe3' text-anchor='middle'%3EN!%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="orbs" aria-hidden="true">
+  <span class="orb orb-red"></span>
+  <span class="orb orb-yellow"></span>
+  <span class="orb orb-blue"></span>
+</div>
 
-  <!-- Background 3D Canvas (Hutan & Hewan Game) -->
-  <div class="webgl-container" id="webglContainer" aria-hidden="true">
-    <canvas id="forestCanvas"></canvas>
-    <div class="webgl-overlay"></div>
-  </div>
-
-  <!-- Navbar Keren Anti-Slop (Floating Pill Design) -->
-  <header class="navbar-wrapper">
-    <nav class="navbar" aria-label="Navigasi Utama">
-      <!-- Brand Logo -->
-      <a href="#hero" class="nav-brand" aria-label="Beranda zamm.my.id">
-        <span class="brand-symbol">Z</span>
-        <div class="brand-text">
-          <span class="brand-title">zamm.my.id</span>
-          <span class="brand-dot-live"></span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Links -->
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#hero" class="nav-link active">Beranda</a></li>
-        <li><a href="#waktu" class="nav-link">Waktu & Suasana</a></li>
-        <li><a href="#hewan-3d" class="nav-link">Hewan 3D</a></li>
-        <li><a href="#bahasa" class="nav-link">Bahasa</a></li>
-        <li><a href="#proyek" class="nav-link">Web Saya</a></li>
-        <li><a href="#fokus" class="nav-link">Fokus</a></li>
-        <li><a href="#kontak" class="nav-link">Kontak</a></li>
-      </ul>
-
-      <!-- Action Button, Jakarta Clock Widget & Hamburger -->
-      <div class="nav-actions">
-        <!-- Live Jakarta Real-Time Clock Pill -->
-        <a href="#waktu" class="nav-clock-pill" aria-label="Waktu Jakarta saat ini: lihat pengaturan waktu dan suasana hutan">
-          <span class="clock-live-indicator"></span>
-          <span class="nav-clock-time" id="navJakartaClock">--:--:-- WIB</span>
-          <span class="nav-clock-phase" id="navClockPhase">Malam</span>
-        </a>
-
-        <!-- Telegram CTA -->
-        <a href="https://t.me/storenizam" target="_blank" rel="noopener noreferrer" class="btn-nav-cta" aria-label="Hubungi via Telegram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.64 8.56l-1.98 9.35c-.15.66-.55.82-1.11.51l-3.08-2.27-1.49 1.43c-.17.17-.31.31-.63.31l.22-3.18 5.79-5.24c.25-.22-.06-.35-.39-.13l-7.16 4.51-3.08-.96c-.67-.21-.69-.67.14-.99l12.04-4.64c.56-.2 1.04.13.73.81z"/></svg>
-          <span>Chat</span>
-        </a>
-
-        <!-- Hamburger Toggle -->
-        <button class="burger-toggle" id="burgerToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navDrawer">
-          <span class="b-line b-line-1"></span>
-          <span class="b-line b-line-2"></span>
-          <span class="b-line b-line-3"></span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Mobile Drawer Menu -->
-  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <span class="drawer-brand">Menu Navigasi</span>
-      <button class="drawer-close" id="drawerClose" aria-label="Tutup menu">✕</button>
+<header class="nav-wrap">
+  <nav class="navbar glass" id="navbar" aria-label="Navigasi utama">
+    <div class="nav-side nav-left">
+      <a href="#proyek">Proyek</a>
+      <a href="#stack">Stack</a>
     </div>
-
-    <!-- Drawer Clock Card -->
-    <div class="drawer-clock-card">
-      <span class="drawer-clock-label">WAKTU JAKARTA (WIB)</span>
-      <div class="drawer-clock-row">
-        <span class="drawer-clock-time" id="drawerJakartaClock">--:--:-- WIB</span>
-        <span class="drawer-clock-badge" id="drawerClockPhase">Malam</span>
-      </div>
+    <a href="#hero" class="nav-logo" id="navLogo" aria-label="Nizam — ke atas">N!</a>
+    <div class="nav-side nav-right">
+      <a href="#kontak">Kontak</a>
+      <a href="https://github.com/Nizam169" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
+  </nav>
+</header>
 
-    <ul class="drawer-links">
-      <li><a href="#hero" class="drawer-link">Beranda</a></li>
-      <li><a href="#waktu" class="drawer-link">Waktu & Suasana Hutan</a></li>
-      <li><a href="#hewan-3d" class="drawer-link">Hewan 3D Interaktif</a></li>
-      <li><a href="#bahasa" class="drawer-link">Bahasa Pemrograman</a></li>
-      <li><a href="#proyek" class="drawer-link">Web Saya & Proyek</a></li>
-      <li><a href="#fokus" class="drawer-link">Arah Belajar</a></li>
-      <li><a href="#kontak" class="drawer-link">Kontak & Diskusi</a></li>
-    </ul>
+<main>
+  <section class="hero" id="hero">
+    <p class="badge glass reveal-load" style="--d:.55s">✦ Web Developer — Indonesia</p>
+    <h1 class="reveal-load" style="--d:.7s">Halo, aku<br><em>Nizam.</em></h1>
+    <p class="hero-desc reveal-load" style="--d:.9s">Aku Nizam. Bikin web yang live beneran — router AI, situs baca komik, sampai aktivasi premium. Ngoding dari HP, jalan 24/7 di server.</p>
+    <div class="hero-cta reveal-load" style="--d:1.05s">
+      <a class="btn btn-dark ripple" href="#proyek">Lihat Proyek ↓</a>
+      <a class="btn btn-glass glass ripple" href="https://t.me/storenizam" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+    <div class="stats glass reveal-load" style="--d:1.2s">
+      <div><strong>6</strong><span>Web Live</span></div>
+      <div><strong>24/7</strong><span>Server</span></div>
+      <div><strong id="clock">WIB</strong><span>Jakarta</span></div>
+    </div>
+  </section>
 
-    <div class="drawer-cta">
-      <a href="https://t.me/storenizam" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; justify-content: center;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.64 8.56l-1.98 9.35c-.15.66-.55.82-1.11.51l-3.08-2.27-1.49 1.43c-.17.17-.31.31-.63.31l.22-3.18 5.79-5.24c.25-.22-.06-.35-.39-.13l-7.16 4.51-3.08-.96c-.67-.21-.69-.67.14-.99l12.04-4.64c.56-.2 1.04.13.73.81z"/></svg>
-        <span>Hubungi Telegram</span>
-      </a>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>HTML5 ✦ CSS3 ✦ JavaScript ✦ TypeScript ✦ Python ✦ Node.js ✦ VPS ✦ Cloudflare ✦ Gemini ✦ GPT ✦ Claude ✦ DeepSeek ✦&nbsp;</span>
+      <span>HTML5 ✦ CSS3 ✦ JavaScript ✦ TypeScript ✦ Python ✦ Node.js ✦ VPS ✦ Cloudflare ✦ Gemini ✦ GPT ✦ Claude ✦ DeepSeek ✦&nbsp;</span>
     </div>
   </div>
 
-  <main class="page-main">
-    <!-- Hero Section -->
-    <section class="section-hero" id="hero">
-      <div class="container hero-content">
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          <span>zamm.my.id : Web Developer Portfolio</span>
-        </div>
-
-        <h1 class="hero-title">
-          Membangun Website Modern yang <span class="highlight-forest">Cepat</span>, Fungsional, dan <span class="highlight-amber">Interaktif</span>.
-        </h1>
-
-        <p class="hero-desc">
-          Halo, saya <strong>Nizam</strong>. Web developer pemula yang fokus mengeksplorasi pembuatan aplikasi web praktis, logika antarmuka yang bersih, dan integrasi animasi 3D di browser.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="hero-buttons">
-          <a href="#bahasa" class="btn btn-primary">
-            <span>Pelajari Bahasa Web</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#proyek" class="btn btn-secondary">
-            <span>Lihat Hasil Karya</span>
-          </a>
-        </div>
-
-        <!-- Meta Grid -->
-        <div class="meta-strip">
-          <div class="meta-cell">
-            <span class="meta-sub">Domain Utama</span>
-            <span class="meta-main">zamm.my.id</span>
-          </div>
-          <div class="meta-cell">
-            <span class="meta-sub">Asal Wilayah</span>
-            <span class="meta-main">Indonesia (WIB)</span>
-          </div>
-          <div class="meta-cell">
-            <span class="meta-sub">Fokus Belajar</span>
-            <span class="meta-main">Frontend & 3D Canvas</span>
-          </div>
-          <div class="meta-cell">
-            <span class="meta-sub">Status Proyek</span>
-            <span class="meta-main live-color">Aktif Berkarya</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: Waktu Real-Time & Suasana Hutan (Pagi, Siang, Sore, Malam Jam Jakarta) -->
-    <section class="section" id="waktu">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-chip">Siklus Jakarta (WIB: UTC+7)</span>
-          <h2 class="section-heading">Jam Digital & Suasana Hutan</h2>
-          <p class="section-intro">Pencahayaan latar belakang hutan 3D mengikuti siklus alami jam Jakarta. Anda dapat menikmati pergantian waktu otomatis atau beralih suasana sesuka hati.</p>
-        </div>
-
-        <!-- Clock & Atmosphere Widget Card -->
-        <div class="clock-showcase-card">
-          <div class="clock-display-area">
-            <div class="clock-top-meta">
-              <span class="clock-region-label">WAKTU INDONESIA BARAT (WIB)</span>
-              <span class="phase-badge-pill" id="currentPhaseTag">Malam Hari</span>
-            </div>
-            <div class="clock-digital-number" id="mainJakartaClock">--:--:--</div>
-            <div class="clock-date-line" id="mainJakartaDate">Memuat kalender Jakarta...</div>
-            <p class="clock-phase-description" id="currentPhaseDesc">
-              Suasana tenang bertabur kunang-kunang menyala dengan bulan terang di langit malam.
-            </p>
-          </div>
-
-          <!-- Phase Switcher Controls -->
-          <div class="phase-selector-wrap">
-            <span class="phase-selector-title">Pilih Mode Pencahayaan Hutan 3D:</span>
-            <div class="phase-pills-grid" role="group" aria-label="Pilih suasana pencahayaan hutan">
-              <button class="phase-pill active" data-phase="auto" type="button" aria-pressed="true">
-                <span class="p-symbol">⏱️</span>
-                <span class="p-name">Otomatis WIB</span>
-                <span class="p-sub">Ikut Jam Sekarang</span>
-              </button>
-              <button class="phase-pill" data-phase="pagi" type="button" aria-pressed="false">
-                <span class="p-symbol">🌅</span>
-                <span class="p-name">Pagi</span>
-                <span class="p-sub">05:00 - 11:00</span>
-              </button>
-              <button class="phase-pill" data-phase="siang" type="button" aria-pressed="false">
-                <span class="p-symbol">☀️</span>
-                <span class="p-name">Siang</span>
-                <span class="p-sub">11:00 - 15:00</span>
-              </button>
-              <button class="phase-pill" data-phase="sore" type="button" aria-pressed="false">
-                <span class="p-symbol">🌇</span>
-                <span class="p-name">Sore</span>
-                <span class="p-sub">15:00 - 18:30</span>
-              </button>
-              <button class="phase-pill" data-phase="malam" type="button" aria-pressed="false">
-                <span class="p-symbol">🌙</span>
-                <span class="p-name">Malam</span>
-                <span class="p-sub">18:30 - 05:00</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: Hewan 3D Interaktif (Bisa Digerakkan) -->
-    <section class="section" id="hewan-3d">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-chip">Animasi & Interaktivitas WebGL</span>
-          <h2 class="section-heading">Hewan 3D Hutan & Kontrol Gerak</h2>
-          <p class="section-intro">Pilih fauna hutan kesukaan Anda, atur sudut kamera, lalu gerakkan hewan ke berbagai arah secara langsung menggunakan tombol kontrol atau keyboard.</p>
-        </div>
-
-        <div class="animal-master-card">
-          <!-- Animal Selection Buttons -->
-          <div class="animal-selection-bar">
-            <span class="animal-bar-title">Fokus Kamera Hewan:</span>
-            <div class="animal-buttons" role="group" aria-label="Pilih hewan hutan 3D">
-              <button class="animal-btn active" data-animal="forest" type="button">
-                <span class="a-icon">🌲</span>
-                <span>Panorama Hutan</span>
-              </button>
-              <button class="animal-btn" data-animal="fox" type="button">
-                <span class="a-icon">🦊</span>
-                <span>Rubah Game</span>
-              </button>
-              <button class="animal-btn" data-animal="deer" type="button">
-                <span class="a-icon">🦌</span>
-                <span>Rusa Tanduk</span>
-              </button>
-              <button class="animal-btn" data-animal="owl" type="button">
-                <span class="a-icon">🦉</span>
-                <span>Burung Hantu</span>
-              </button>
-              <button class="animal-btn" data-animal="rabbit" type="button">
-                <span class="a-icon">🐇</span>
-                <span>Kelinci Hutan</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Interactive Movement Control Pad -->
-          <div class="movement-pad-section">
-            <div class="pad-header">
-              <div class="pad-status">
-                <span class="status-dot"></span>
-                <span>Hewan Aktif: <strong id="activeAnimalName">Panorama Hutan</strong></span>
-              </div>
-              <button class="anim-toggle-btn" id="animToggleBtn" aria-label="Jeda animasi 3D">
-                <span id="animIcon">⏸</span>
-                <span id="animText">Jeda</span>
-              </button>
-            </div>
-
-            <!-- D-Pad and Action Buttons -->
-            <div class="pad-controls-grid">
-              <!-- Directional Pad -->
-              <div class="dpad-box" role="group" aria-label="Tombol pengarah gerak hewan">
-                <button class="dpad-btn dpad-up" id="btnMoveForward" type="button" aria-label="Gerakkan hewan maju">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-                  <span>Maju</span>
-                </button>
-                <div class="dpad-middle-row">
-                  <button class="dpad-btn dpad-left" id="btnRotateLeft" type="button" aria-label="Putar hewan ke kiri">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    <span>Kiri</span>
-                  </button>
-                  <button class="dpad-btn dpad-jump" id="btnJumpAnimal" type="button" aria-label="Lompat">
-                    <span>Lompat</span>
-                  </button>
-                  <button class="dpad-btn dpad-right" id="btnRotateRight" type="button" aria-label="Putar hewan ke kanan">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    <span>Kanan</span>
-                  </button>
-                </div>
-                <button class="dpad-btn dpad-down" id="btnMoveBackward" type="button" aria-label="Gerakkan hewan mundur">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-                  <span>Mundur</span>
-                </button>
-              </div>
-
-              <!-- Quick Action & Reset Pad -->
-              <div class="actions-box">
-                <button class="action-btn action-special" id="btnSpecialAction" type="button">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                  <span>Aksi Unik Hewan</span>
-                </button>
-                <button class="action-btn action-reset" id="btnResetAnimal" type="button">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                  <span>Kembali ke Posisi Awal</span>
-                </button>
-                <div class="keyboard-guide">
-                  <span class="guide-title">Kontrol Keyboard:</span>
-                  <div class="guide-keys">
-                    <kbd>W / ↑</kbd> Maju
-                    <kbd>A / ←</kbd> Putar Kiri
-                    <kbd>D / →</kbd> Putar Kanan
-                    <kbd>Spasi</kbd> Lompat
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <p class="movement-note">
-              Tips: Anda juga dapat mengeklik langsung hewan atau area rumput di layar untuk mengarahkan hewan ke titik tersebut.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: Bahasa Pemrograman -->
-    <section class="section" id="bahasa">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-chip">Fondasi Utama</span>
-          <h2 class="section-heading">Bahasa Pemrograman & Stack Web</h2>
-          <p class="section-intro">Teknologi dan bahasa pemrograman yang saya gunakan sehari-hari untuk menyusun struktur, mendesain tampilan modern, dan mengeksekusi logika aplikasi.</p>
-        </div>
-
-        <!-- 6 Cards: HTML5, CSS3, JavaScript, TypeScript, Python, Node.js -->
-        <div class="lang-grid">
-          <!-- Card 1: HTML5 -->
-          <div class="lang-card">
-            <div class="lang-card-top">
-              <div class="lang-icon html-bg">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z"/><path d="M16.5 7H7.5l.5 5h8l-.5 5-3.5 1-3.5-1-.2-2"/></svg>
-              </div>
-              <div class="lang-meta">
-                <span class="lang-tag">Struktur & Semantik</span>
-                <h3>HTML5</h3>
-              </div>
-            </div>
-            <p class="lang-desc">
-              Pondasi utama penyusun seluruh halaman web secara semantik, memastikan aksesibilitas pembaca layar dan struktur SEO yang tepat.
-            </p>
-            <ul class="lang-points">
-              <li>Elemen semantik: main, article, section, nav, header</li>
-              <li>Aksesibilitas web berstandar WCAG AA dan atribut ARIA</li>
-              <li>Formulir interaktif dengan validasi bawaan browser</li>
-              <li>Meta tags komprehensif untuk optimasi indexing search engine</li>
-            </ul>
-          </div>
-
-          <!-- Card 2: CSS3 -->
-          <div class="lang-card">
-            <div class="lang-card-top">
-              <div class="lang-icon css-bg">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l1.5 17L12 22l6.5-2L20 3H4z"/><path d="M7.5 7h9l-1 9-3.5 1-3.5-1-.2-3h3.7"/></svg>
-              </div>
-              <div class="lang-meta">
-                <span class="lang-tag">Tampilan & Gaya</span>
-                <h3>CSS3</h3>
-              </div>
-            </div>
-            <p class="lang-desc">
-              Mengatur tata letak visual yang presisi, sistem token warna terpadu, dan adaptasi layout layar ponsel hingga monitor desktop.
-            </p>
-            <ul class="lang-points">
-              <li>Flexbox & CSS Grid modern untuk penyusunan layout responsif</li>
-              <li>CSS Custom Properties (variabel) untuk kemudahan tema</li>
-              <li>Animasi akselerasi GPU (transform, opacity) berkecepatan 60 FPS</li>
-              <li>Desain mobile-first bebas dari masalah horizontal overflow</li>
-            </ul>
-          </div>
-
-          <!-- Card 3: JavaScript -->
-          <div class="lang-card">
-            <div class="lang-card-top">
-              <div class="lang-icon js-bg">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17c0-2 1-3 3-3s3 1 3 3"/><line x1="16" y1="8" x2="16" y2="17"/></svg>
-              </div>
-              <div class="lang-meta">
-                <span class="lang-tag">Logika & Interaktivitas</span>
-                <h3>JavaScript (ES6+)</h3>
-              </div>
-            </div>
-            <p class="lang-desc">
-              Mesin penggerak yang membuat website menjadi hidup, menangani aksi pengguna, komunikasi server, hingga grafis 3D WebGL.
-            </p>
-            <ul class="lang-points">
-              <li>Manipulasi DOM dinamis dan event listener interaktif</li>
-              <li>Asynchronous JavaScript menggunakan Promises dan Fetch API</li>
-              <li>Pemanfaatan WebGL dan Three.js untuk grafis 3D animasi</li>
-              <li>Pengelolaan state lokal dan pengolahan data tanpa reload</li>
-            </ul>
-          </div>
-
-          <!-- Card 4: TypeScript -->
-          <div class="lang-card">
-            <div class="lang-card-top">
-              <div class="lang-icon ts-bg">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 9h8M12 9v8M17 14c0 1.5-1 3-3 3"/></svg>
-              </div>
-              <div class="lang-meta">
-                <span class="lang-tag">Type Safety & Skala</span>
-                <h3>TypeScript</h3>
-              </div>
-            </div>
-            <p class="lang-desc">
-              Superset JavaScript dengan sistem pengetikan statis untuk mencegah bug saat pengembangan dan mempermudah refactoring proyek berskala besar.
-            </p>
-            <ul class="lang-points">
-              <li>Interface dan custom types untuk validasi kontrak data</li>
-              <li>IntelliSense dan autocompletion yang akurat di editor</li>
-              <li>Pencegahan runtime error tipe null dan undefined</li>
-              <li>Struktur kode modular yang bersih dan mudah dirawat</li>
-            </ul>
-          </div>
-
-          <!-- Card 5: Python -->
-          <div class="lang-card">
-            <div class="lang-card-top">
-              <div class="lang-icon py-bg">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9H7a3 3 0 0 0-3 3v3a3 3 0 0 0 3 3h2v-2a2 2 0 0 1 2-2h4a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3"/><path d="M12 15h5a3 3 0 0 0 3-3V9a3 3 0 0 0-3-3h-2v2a2 2 0 0 1-2 2H9a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3"/></svg>
-              </div>
-              <div class="lang-meta">
-                <span class="lang-tag">Automasi & Scraping</span>
-                <h3>Python</h3>
-              </div>
-            </div>
-            <p class="lang-desc">
-              Bahasa serbaguna untuk membangun skrip automasi, pemrosesan berkas, dan scraper data seperti mesin pencari preset pada tool AMNOIR.
-            </p>
-            <ul class="lang-points">
-              <li>Web scraping menggunakan BeautifulSoup dan Requests</li>
-              <li>Otomasi parsing teks dan ekstraksi tautan digital</li>
-              <li>Pengolahan string regex berkecepatan tinggi</li>
-              <li>Skrip utilitas CLI untuk pengujian backend praktis</li>
-            </ul>
-          </div>
-
-          <!-- Card 6: Node.js -->
-          <div class="lang-card">
-            <div class="lang-card-top">
-              <div class="lang-icon node-bg">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12"/></svg>
-              </div>
-              <div class="lang-meta">
-                <span class="lang-tag">Server Runtime</span>
-                <h3>Node.js</h3>
-              </div>
-            </div>
-            <p class="lang-desc">
-              Lingkungan eksekusi JavaScript di sisi server untuk melayani API endpoint ringan, integrasi webhook, dan manajemen dependensi npm.
-            </p>
-            <ul class="lang-points">
-              <li>Pembuatan REST API endpoint yang cepat dan ringan</li>
-              <li>Manajemen package npm untuk utilitas frontend</li>
-              <li>Penanganan request asinkron berbasis event non-blocking</li>
-              <li>Integrasi deployment mulus ke cloud server Vercel</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Interactive Code Snippet Showcase -->
-        <div class="code-preview-box">
-          <div class="code-header">
-            <div class="code-tabs" role="tablist" aria-label="Pilih bahasa untuk melihat contoh kode">
-              <button class="code-tab active" role="tab" aria-selected="true" data-tab="html" id="tab-btn-html">
-                <span>index.html</span>
-              </button>
-              <button class="code-tab" role="tab" aria-selected="false" data-tab="css" id="tab-btn-css">
-                <span>style.css</span>
-              </button>
-              <button class="code-tab" role="tab" aria-selected="false" data-tab="js" id="tab-btn-js">
-                <span>forest3d.js</span>
-              </button>
-              <button class="code-tab" role="tab" aria-selected="false" data-tab="python" id="tab-btn-py">
-                <span>scraper.py</span>
-              </button>
-            </div>
-            <button class="code-copy-btn" id="codeCopyBtn" type="button" aria-label="Salin potongan kode">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="copyBtnText">Salin Kode</span>
-            </button>
-          </div>
-
-          <div class="code-body">
-            <!-- HTML Snippet -->
-            <pre class="code-panel active" id="codePanelHtml"><code><span class="c-tag">&lt;header</span> <span class="c-attr">class=</span><span class="c-str">"navbar-wrapper"</span><span class="c-tag">&gt;</span>
-  <span class="c-tag">&lt;nav</span> <span class="c-attr">class=</span><span class="c-str">"navbar"</span> <span class="c-attr">aria-label=</span><span class="c-str">"Navigasi Utama"</span><span class="c-tag">&gt;</span>
-    <span class="c-tag">&lt;a</span> <span class="c-attr">href=</span><span class="c-str">"#hero"</span> <span class="c-attr">class=</span><span class="c-str">"nav-brand"</span><span class="c-tag">&gt;</span>zamm.my.id<span class="c-tag">&lt;/a&gt;</span>
-    <span class="c-tag">&lt;ul</span> <span class="c-attr">class=</span><span class="c-str">"nav-menu"</span><span class="c-tag">&gt;</span>
-      <span class="c-tag">&lt;li&gt;&lt;a</span> <span class="c-attr">href=</span><span class="c-str">"#waktu"</span><span class="c-tag">&gt;</span>Waktu & Suasana<span class="c-tag">&lt;/a&gt;&lt;/li&gt;</span>
-      <span class="c-tag">&lt;li&gt;&lt;a</span> <span class="c-attr">href=</span><span class="c-str">"#hewan-3d"</span><span class="c-tag">&gt;</span>Hewan 3D<span class="c-tag">&lt;/li&gt;</span>
-      <span class="c-tag">&lt;li&gt;&lt;a</span> <span class="c-attr">href=</span><span class="c-str">"#bahasa"</span><span class="c-tag">&gt;</span>Bahasa Web<span class="c-tag">&lt;/li&gt;</span>
-    <span class="c-tag">&lt;/ul&gt;</span>
-  <span class="c-tag">&lt;/nav&gt;</span>
-<span class="c-tag">&lt;/header&gt;</span></code></pre>
-
-            <!-- CSS Snippet -->
-            <pre class="code-panel" id="codePanelCss"><code><span class="c-sel">:root</span> {
-  <span class="c-prop">--bg-dark</span>: <span class="c-val">#070e17</span>;
-  <span class="c-prop">--emerald-400</span>: <span class="c-val">#34d399</span>;
-  <span class="c-prop">--amber-400</span>: <span class="c-val">#fbbf24</span>;
-}
-
-<span class="c-sel">.navbar</span> {
-  <span class="c-prop">display</span>: <span class="c-val">flex</span>;
-  <span class="c-prop">align-items</span>: <span class="c-val">center</span>;
-  <span class="c-prop">background</span>: <span class="c-val">rgba(11, 21, 35, 0.85)</span>;
-  <span class="c-prop">backdrop-filter</span>: <span class="c-val">blur(16px)</span>;
-  <span class="c-prop">border-radius</span>: <span class="c-val">9999px</span>;
-}</code></pre>
-
-            <!-- JS Snippet -->
-            <pre class="code-panel" id="codePanelJs"><code><span class="c-kw">import</span> * <span class="c-kw">as</span> THREE <span class="c-kw">from</span> <span class="c-str">'three'</span>;
-
-<span class="c-comm">// Siklus waktu pencahayaan Three.js jam Jakarta</span>
-<span class="c-kw">function</span> <span class="c-fn">setTimePhase</span>(phase) {
-  <span class="c-kw">const</span> cfg = timePhaseConfigs[phase];
-  scene.fog.color.setHex(cfg.fogColor);
-  dirLight.color.setHex(cfg.dirColor);
-  ambientLight.intensity = cfg.ambientIntensity;
-}</code></pre>
-
-            <!-- Python Snippet -->
-            <pre class="code-panel" id="codePanelPython"><code><span class="c-kw">import</span> re, requests
-<span class="c-kw">from</span> bs4 <span class="c-kw">import</span> BeautifulSoup
-
-<span class="c-comm"># Ekstraksi tautan preset XML / Cloud dari link TikTok</span>
-<span class="c-kw">def</span> <span class="c-fn">extract_am_preset</span>(url):
-    response = requests.get(url, timeout=10)
-    links = re.findall(r<span class="c-str">"https?://alight\.link/\S+"</span>, response.text)
-    <span class="c-kw">return</span> list(set(links))</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: Web Saya & Portofolio Jaringan -->
-    <section class="section" id="proyek">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-chip">Ekosistem Nyata</span>
-          <h2 class="section-heading">Website & Proyek Aktif</h2>
-          <p class="section-intro">Hasil karya web tools dan utilitas digital yang telah dipublikasikan dan dapat diakses publik secara langsung.</p>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Proyek 1: AmPrem.AI -->
-          <article class="project-card featured-project">
-            <div class="project-header">
-              <span class="project-domain">buluku.web.id</span>
-              <span class="project-status is-live">Proyek Utama</span>
-            </div>
-            <h3 class="project-title">AmPrem.AI</h3>
-            <span class="project-sub">Instant Alight Motion Premium Activation</span>
-            <p class="project-desc">
-              Platform otomatisasi utama untuk aktivasi status Alight Motion Premium melalui sistem Magic Link verifikasi sekali klik. Dirancang praktis, tanpa iklan mengganggu, dan aktif dalam hitungan detik untuk kebutuhan ribuan editor video.
-            </p>
-            <div class="project-tags">
-              <span class="p-tag">Aktivasi &lt; 15 Detik</span>
-              <span class="p-tag">Sistem Magic Link</span>
-              <span class="p-tag">Bebas Iklan</span>
-              <span class="p-tag">Mobile Friendly</span>
-            </div>
-            <a href="https://buluku.web.id" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-              <span>Buka AmPrem.AI (buluku.web.id)</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-          </article>
-
-          <!-- Proyek 2: MailNoir -->
-          <article class="project-card">
-            <div class="project-header">
-              <span class="project-domain">luminoir.my.id</span>
-              <span class="project-status is-live">Layanan Aktif</span>
-            </div>
-            <h3 class="project-title">MailNoir</h3>
-            <span class="project-sub">Disposable Temporary Email Service</span>
-            <p class="project-desc">
-              Layanan email sementara gratis tanpa registrasi akun untuk menerima kode verifikasi dan melindungi privasi inbox utama. Mendukung penambahan custom domain via DNS MX dan DKIM.
-            </p>
-            <div class="project-tags">
-              <span class="p-tag">Auto Refresh 10s</span>
-              <span class="p-tag">Pembersihan 24 Jam</span>
-              <span class="p-tag">Custom Domain</span>
-            </div>
-            <a href="https://luminoir.my.id" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-              <span>Buka MailNoir (luminoir.my.id)</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-          </article>
-
-          <!-- Proyek 3: AMNOIR 3D -->
-          <article class="project-card">
-            <div class="project-header">
-              <span class="project-domain">amnoir.my.id</span>
-              <span class="project-status is-live">Tool Aktif</span>
-            </div>
-            <h3 class="project-title">AMNOIR 3D</h3>
-            <span class="project-sub">TikTok Preset Alight Motion Scraper</span>
-            <p class="project-desc">
-              Alat pencari otomatis preset Alight Motion dari tautan TikTok. Menganalisis deskripsi video, bio akun, serta komentar secara instan untuk mengekstrak preset 5MB Cloud dan XML.
-            </p>
-            <div class="project-tags">
-              <span class="p-tag">Auto Scan TikTok</span>
-              <span class="p-tag">5MB & XML Support</span>
-              <span class="p-tag">Live Stream Log</span>
-            </div>
-            <a href="https://amnoir.my.id" target="_blank" rel="noopener noreferrer" class="project-link-btn">
-              <span>Buka AMNOIR 3D (amnoir.my.id)</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: Fokus Pembelajaran -->
-    <section class="section" id="fokus">
-      <div class="container">
-        <div class="section-title-wrap">
-          <span class="section-chip">Arah Belajar</span>
-          <h2 class="section-heading">Fokus yang Sedang Ditekuni</h2>
-          <p class="section-intro">Membangun kebiasaan penulisan kode yang rapi, arsitektur modular, dan antarmuka yang nyaman dioperasikan satu tangan di layar ponsel.</p>
-        </div>
-
-        <div class="focus-grid">
-          <div class="focus-card">
-            <div class="focus-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            </div>
-            <h3>Web Sederhana & Fungsional</h3>
-            <p>Membiasakan diri menyusun aplikasi web yang langsung menyelesaikan kebutuhan pengguna dengan waktu muat cepat dan tanpa animasi yang memberatkan perangkat.</p>
-          </div>
-
-          <div class="focus-card">
-            <div class="focus-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
-            <h3>Portofolio & Karya Nyata</h3>
-            <p>Mendokumentasikan hasil karya nyata seperti AmPrem, MailNoir, dan AMNOIR agar bisa diuji dan dinikmati siapa saja di internet secara transparan.</p>
-          </div>
-
-          <div class="focus-card">
-            <div class="focus-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3>Mobile First & Kode Rapi</h3>
-            <p>Selalu memprioritaskan pengetesan di layar smartphone terlebih dahulu agar teks tidak terpotong dan tombol memiliki ukuran sentuh yang nyaman.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: Kontak & Kolaborasi -->
-    <section class="section" id="kontak">
-      <div class="container">
-        <div class="contact-box">
-          <div class="contact-inner">
-            <span class="section-chip chip-amber">Komunikasi Terbuka</span>
-            <h2 class="contact-title">Mari Terhubung & Berdiskusi</h2>
-            <p class="contact-sub">
-              Apakah Anda membutuhkan pembuatan landing page, ingin berkolaborasi proyek web, atau sekadar menyapa sesama rekan pembelajar? Silakan hubungi saya melalui jalur resmi di bawah ini.
-            </p>
-            <div class="contact-buttons">
-              <a href="https://t.me/storenizam" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.64 8.56l-1.98 9.35c-.15.66-.55.82-1.11.51l-3.08-2.27-1.49 1.43c-.17.17-.31.31-.63.31l.22-3.18 5.79-5.24c.25-.22-.06-.35-.39-.13l-7.16 4.51-3.08-.96c-.67-.21-.69-.67.14-.99l12.04-4.64c.56-.2 1.04.13.73.81z"/></svg>
-                <span>Telegram (@storenizam)</span>
-              </a>
-              <a href="https://github.com/nizam169" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 5.93.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                <span>GitHub (nizam169)</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="page-footer">
-    <div class="container footer-content">
-      <div class="footer-brand-info">
-        <div class="footer-logo">
-          <span class="brand-symbol">Z</span>
-          <span class="footer-title">zamm.my.id</span>
-        </div>
-        <p class="footer-desc">
-          Portfolio resmi Nizam : Dibuat dengan Semantic HTML5, Modern CSS3, dan Three.js tanpa build step yang rumit.
-        </p>
-      </div>
-
-      <div class="footer-links-wrap">
-        <a href="#hero" class="f-link">Beranda</a>
-        <a href="#waktu" class="f-link">Waktu & Suasana</a>
-        <a href="#hewan-3d" class="f-link">Hewan 3D</a>
-        <a href="#bahasa" class="f-link">Bahasa</a>
-        <a href="#proyek" class="f-link">Web Saya</a>
-        <a href="https://github.com/nizam169" target="_blank" rel="noopener noreferrer" class="f-link">GitHub</a>
-        <a href="https://t.me/storenizam" target="_blank" rel="noopener noreferrer" class="f-link">Telegram</a>
-      </div>
+  <section class="section" id="tentang">
+    <p class="eyebrow reveal">Tentang</p>
+    <h2 class="reveal">Ngoding dari HP,<br><em>live di server.</em></h2>
+    <div class="card glass reveal">
+      <p>Aku developer yang kerja dari HP — nulis kode, deploy ke VPS sendiri, dan jaga semuanya tetap jalan 24/7. Fokusku sederhana: web yang cepat dibuka, enak dilihat, dan beneran dipakai orang.</p>
+      <p>Dari router AI yang melayani API tiap hari, situs baca komik dengan pembaca setia, sampai aktivasi premium — semuanya kubangun, kurawat, dan kubackup sendiri.</p>
     </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 Nizam (zamm.my.id). Hak cipta dilindungi.</p>
-      <p class="footer-credit">Hutan 3D & Hewan Game ditenagai oleh WebGL Three.js</p>
-    </div>
-  </footer>
+  </section>
 
-  <!-- App logic & Three.js 3D Forest module -->
-  <script type="module" src="forest3d.js"></script>
-  <script src="app.js"></script>
+  <section class="section" id="stack">
+    <p class="eyebrow reveal">Stack</p>
+    <h2 class="reveal">Bahasa &amp; alat<br><em>andalanku.</em></h2>
+    <div class="chips reveal">
+      <span class="chip glass">HTML5</span>
+      <span class="chip glass">CSS3</span>
+      <span class="chip glass">JavaScript</span>
+      <span class="chip glass">TypeScript</span>
+      <span class="chip glass">Python</span>
+      <span class="chip glass">Node.js</span>
+      <span class="chip glass">VPS / Linux</span>
+      <span class="chip glass">Cloudflare</span>
+    </div>
+    <div class="card glass reveal bars">
+      <div class="bar-row"><span>Frontend</span><div class="bar"><i style="--w:92%"></i></div></div>
+      <div class="bar-row"><span>Backend</span><div class="bar"><i style="--w:85%"></i></div></div>
+      <div class="bar-row"><span>Server &amp; Deploy</span><div class="bar"><i style="--w:88%"></i></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <p class="eyebrow reveal">AI Tools</p>
+    <h2 class="reveal">AI yang <em>kupakai.</em></h2>
+    <p class="section-desc reveal">Empat AI, empat peran. Kupakai bergantian sesuai kebutuhan — bukan buat menggantikan mikir, tapi buat kerja lebih cepat dan rapi.</p>
+    <div class="grid grid-2">
+      <article class="card glass ai-card reveal ripple">
+        <div class="ai-head"><span class="ai-logo"><img src="assets/ai/gemini.png" alt="Logo Gemini" width="128" height="128" loading="lazy"></span>
+        <div><h3>Gemini</h3><p class="ai-by">Google</p></div></div>
+        <p class="ai-role">Riset &amp; multimodal</p>
+        <p>Buat riset cepat, brainstorming ide, dan baca gambar atau dokumen. Enak buat cari gambaran besar sebelum mulai ngoding.</p>
+        <div class="tags"><span>Riset</span><span>Gambar</span><span>Dokumen</span></div>
+      </article>
+      <article class="card glass ai-card reveal ripple">
+        <div class="ai-head"><span class="ai-logo ai-logo-dark"><img src="assets/ai/openai.png" alt="Logo OpenAI GPT" width="128" height="128" loading="lazy"></span>
+        <div><h3>GPT</h3><p class="ai-by">OpenAI</p></div></div>
+        <p class="ai-role">Problem solving &amp; coding</p>
+        <p>Buat mecah masalah logika, debugging error yang bandel, dan nulis kode. Teman diskusi pas mentok di tengah jalan.</p>
+        <div class="tags"><span>Logika</span><span>Debugging</span><span>Kode</span></div>
+      </article>
+      <article class="card glass ai-card reveal ripple">
+        <div class="ai-head"><span class="ai-logo"><img src="assets/ai/claude.png" alt="Logo Claude" width="128" height="128" loading="lazy"></span>
+        <div><h3>Claude</h3><p class="ai-by">Anthropic</p></div></div>
+        <p class="ai-role">Kode rapi &amp; dokumen panjang</p>
+        <p>Buat refactor dan review kode biar rapi, plus ngolah teks dan dokumen panjang tanpa kehilangan konteks.</p>
+        <div class="tags"><span>Refactor</span><span>Review</span><span>Teks panjang</span></div>
+      </article>
+      <article class="card glass ai-card reveal ripple">
+        <div class="ai-head"><span class="ai-logo"><img src="assets/ai/deepseek.png" alt="Logo DeepSeek" width="128" height="128" loading="lazy"></span>
+        <div><h3>DeepSeek</h3><p class="ai-by">DeepSeek</p></div></div>
+        <p class="ai-role">Reasoning &amp; eksperimen</p>
+        <p>Buat reasoning langkah demi langkah, hitungan, dan eksperimen model yang efisien. Ringan tapi tajam.</p>
+        <div class="tags"><span>Reasoning</span><span>Hitungan</span><span>Eksperimen</span></div>
+      </article>
+    </div>
+    <div class="card principle reveal">
+      <p><em>Prinsipku:</em> AI itu alat bantu, bukan pengganti mikir. Keputusan akhir, selera desain, dan tanggung jawab tetap di tanganku.</p>
+    </div>
+  </section>
+
+  <section class="section" id="proyek">
+    <p class="eyebrow reveal">Proyek</p>
+    <h2 class="reveal">Yang sudah <em>live.</em></h2>
+    <div class="grid grid-2">
+      <a class="card glass project reveal ripple" href="https://www.api-zam.eu.cc" target="_blank" rel="noopener noreferrer">
+        <span class="live">● Live</span><h3>ZamRouter</h3>
+        <p>Router API AI multi-provider — satu endpoint buat banyak model, lengkap dengan kuota tracker dan API key.</p>
+        <span class="project-url">api-zam.eu.cc ↗</span>
+      </a>
+      <a class="card glass project reveal ripple" href="https://www.komakita.web.id" target="_blank" rel="noopener noreferrer">
+        <span class="live">● Live</span><h3>KomaKita</h3>
+        <p>Situs baca komik, manhwa, manga, dan webtoon — update rilisan tiap hari, scroll tanpa putus.</p>
+        <span class="project-url">komakita.web.id ↗</span>
+      </a>
+      <a class="card glass project reveal ripple" href="https://www.amnoiir.web.id" target="_blank" rel="noopener noreferrer">
+        <span class="live">● Live</span><h3>AmPrem Arcade</h3>
+        <p>Aktivasi Alight Motion Premium yang cepat dan simpel, langsung dari browser.</p>
+        <span class="project-url">amnoiir.web.id ↗</span>
+      </a>
+      <a class="card glass project reveal ripple" href="https://luminoir.my.id" target="_blank" rel="noopener noreferrer">
+        <span class="live">● Live</span><h3>MailNoir</h3>
+        <p>Layanan email sementara — bikin inbox sekali pakai dalam hitungan detik.</p>
+        <span class="project-url">luminoir.my.id ↗</span>
+      </a>
+      <a class="card glass project reveal ripple" href="https://buluku.web.id" target="_blank" rel="noopener noreferrer">
+        <span class="live">● Live</span><h3>AmPrem.AI</h3>
+        <p>Versi AI dari AmPrem — aktivasi premium dengan bantuan asisten pintar.</p>
+        <span class="project-url">buluku.web.id ↗</span>
+      </a>
+      <a class="card glass project reveal ripple" href="https://amnoir.my.id" target="_blank" rel="noopener noreferrer">
+        <span class="live">● Live</span><h3>AMNOIR 3D</h3>
+        <p>Eksperimen web 3D interaktif yang jalan mulus bahkan dari HP.</p>
+        <span class="project-url">amnoir.my.id ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section contact" id="kontak">
+    <div class="contact-logo reveal">N!</div>
+    <h2 class="reveal">Punya ide web?<br><em>Ngobrol yuk.</em></h2>
+    <div class="hero-cta reveal">
+      <a class="btn btn-dark ripple" href="https://t.me/storenizam" target="_blank" rel="noopener noreferrer">Telegram @storenizam</a>
+      <a class="btn btn-glass glass ripple" href="https://github.com/Nizam169" target="_blank" rel="noopener noreferrer">GitHub @nizam169</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="year">2026</span> Nizam · zamm.my.id — Dibangun dari HP, jalan 24/7 di server.</p>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
