@@ -1,4 +1,4 @@
-// Nizam portfolio — navbar morph, jam WIB, scroll reveal, parallax, ripple
+// Nizam portfolio B Dark Premium — navbar morph, jam WIB, scroll reveal, ripple
 (function () {
   "use strict";
 
@@ -38,20 +38,8 @@
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-  // Parallax orb pelan
-  var orbs = document.querySelectorAll(".orb");
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduced) {
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY;
-      orbs.forEach(function (orb, i) {
-        orb.style.transform = "translateY(" + (y * (0.04 + i * 0.03)) + "px)";
-      });
-    }, { passive: true });
-  }
 
   // Ripple saat tap
   document.querySelectorAll(".ripple").forEach(function (el) {
