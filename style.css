@@ -68,6 +68,7 @@ main{max-width:1120px;margin:0 auto;padding:0 20px;position:relative}
 h2{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:28px}
 .grid{display:grid;gap:16px}
 .grid-3{grid-template-columns:1fr}
+.grid-2{grid-template-columns:1fr}
 .grid-small{margin-top:16px}
 .grid-ai{grid-template-columns:1fr 1fr;margin-top:18px}
 .grid-process{grid-template-columns:1fr 1fr}
@@ -209,6 +210,7 @@ footer{
 /* ===== Desktop ===== */
 @media (min-width:860px){
   .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
   .grid-ai{grid-template-columns:repeat(4,1fr)}
   .grid-process{grid-template-columns:repeat(4,1fr)}
   .hero{padding-top:176px}
