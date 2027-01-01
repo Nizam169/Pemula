@@ -1,58 +1,16 @@
-// Nizam portfolio B Dark Premium — navbar morph, jam WIB, scroll reveal, ripple
-(function () {
-  "use strict";
-
-  // Navbar: scroll turun -> lingkaran logo tengah, scroll naik -> melebar lagi
-  var navbar = document.getElementById("navbar");
-  var lastY = window.scrollY;
-  var ticking = false;
-  function onScroll() {
-    var y = window.scrollY;
-    if (y > 140 && y > lastY + 4) navbar.classList.add("shrunk");
-    else if (y < lastY - 4 || y <= 140) navbar.classList.remove("shrunk");
-    lastY = y;
-    ticking = false;
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  document.getElementById("navLogo").addEventListener("click", function () {
-    navbar.classList.remove("shrunk");
+// Folder2 H — smooth pop-out folders
+(function(){
+"use strict";
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("ready")));
+document.querySelectorAll("[data-folder]").forEach(wrap=>{
+  const btn=wrap.querySelector(".folder"),pop=wrap.querySelector(".pop");
+  btn.addEventListener("click",()=>{
+    const open=wrap.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open);
+    pop.setAttribute("aria-hidden",!open);
   });
-
-  // Jam Jakarta real-time
-  var clock = document.getElementById("clock");
-  function tickClock() {
-    try {
-      clock.textContent = new Intl.DateTimeFormat("id-ID", {
-        hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta"
-      }).format(new Date()).replace(".", ":") + " WIB";
-    } catch (e) { clock.textContent = "WIB"; }
-  }
-  tickClock();
-  setInterval(tickClock, 30000);
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Scroll reveal
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-
-  // Ripple saat tap
-  document.querySelectorAll(".ripple").forEach(function (el) {
-    el.addEventListener("pointerdown", function (ev) {
-      var r = el.getBoundingClientRect();
-      var d = Math.max(r.width, r.height);
-      var dot = document.createElement("span");
-      dot.className = "ripple-dot";
-      dot.style.width = dot.style.height = d + "px";
-      dot.style.left = (ev.clientX - r.left - d / 2) + "px";
-      dot.style.top = (ev.clientY - r.top - d / 2) + "px";
-      el.appendChild(dot);
-      setTimeout(function () { dot.remove(); }, 700);
-    });
-  });
+});
+const clock=document.getElementById("clock");
+function tick(){if(clock)clock.textContent=new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Asia/Jakarta"}).format(new Date());}
+tick();setInterval(tick,1000);
 })();
